@@ -1,56 +1,73 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Walkie-Talkie — рация для Windows</title>
+<title>Walkie-Talkie — Push-to-Talk для Windows</title>
 <meta name="description" content="Говорите только при удержании кнопки. Бесплатный Push-to-Talk для Windows 10 и 11 с выбором микрофона и настройкой уровня входа.">
-<link rel="icon" href="logo.svg"><meta property="og:image" content="https://wt.web.of.by/radio.jpg">
+<link rel="icon" href="logo.svg">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px;color-scheme:dark}body{margin:0;background:#0d0d13;color:#faf9ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
 main{width:min(1140px,90%);margin:auto}a{color:inherit;text-decoration:none}a,button{transition:.22s}a:hover{color:white;filter:brightness(1.2)}
 nav,footer,.brand,.links,.actions,.cta,.demo,.github,.os{display:flex;align-items:center}
 nav,footer,.demo{justify-content:space-between}nav{background:#1b1a24d9;backdrop-filter:blur(20px);border:1px solid #ffffff12;border-radius:22px;margin:26px auto 0;padding:13px 15px 13px 20px;position:relative;z-index:2}
 .brand{font-weight:750;letter-spacing:-.7px;font-size:20px;gap:11px}.brand img{width:37px}.links{gap:34px;color:#b9b6cb;font-size:14px;font-weight:500}.github,.cta{border-radius:13px;padding:13px 21px;gap:11px;background:#ffffff0b;border:1px solid #ffffff0a;font-weight:600;font-size:14px}
-.hero{position:relative;display:flex;align-items:center;min-height:clamp(565px,49vw,680px)}.art{position:absolute;right:-5%;width:61%;z-index:-1;mask-image:linear-gradient(transparent,#000 5%,#000 89%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent);mask-composite:intersect;mix-blend-mode:screen;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) rotate(0deg)}}
+
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,7vh,80px) 0 42px;position:relative}
+.hero:before{content:"";position:absolute;inset:0 -5%;background:radial-gradient(ellipse at 50% 65%,#684afa24,transparent 65%);pointer-events:none}
+.hero>*{position:relative}
 .os{gap:10px;font-size:14px;color:#c2b1ff;font-weight:600}.os svg{fill:#ad93ff}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(58px,6.6vw,91px);letter-spacing:-.067em;line-height:1.04;margin:23px 0;font-weight:800}h1 em{font-style:normal;background:linear-gradient(105deg,#d9bcff,#9066ff);background-clip:text;color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(58px,6.6vw,91px);letter-spacing:-.04em;line-height:1.04;margin:23px 0;font-weight:800}h1 em{font-style:normal;background:linear-gradient(105deg,#d9bcff,#9066ff);background-clip:text;color:transparent}
 p{line-height:1.55;color:#aaa9be}.hero p{max-width:455px;font-size:clamp(17px,1.43vw,20px);letter-spacing:-.3px}.actions{gap:12px;margin:35px 0 17px}.cta{justify-content:center;padding:19px 25px;font-size:16px;border-radius:16px}.primary{background:linear-gradient(115deg,#9168ff,#7044ef);box-shadow:0 10px 42px #7243ff38,inset 0 1px #ffffff38}.cta:hover{transform:translateY(-2px)}
-small{color:#9693ab;font-size:13px}.demo{border-radius:28px;background:radial-gradient(ellipse at 86% 135%,#39266b,transparent 58%),#191821;border:1px solid #ffffff0e;padding:37px 43px;gap:22px}
-h2{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.055em}.demo h2{font-size:30px;margin-bottom:8px}.station{display:flex;align-items:center;gap:25px}button{border:1px solid #b59dfc77;border-radius:18px;background:linear-gradient(#524178,#2d2448);color:#fff;font:bold 34px Arial;width:90px;height:76px;box-shadow:0 7px #241943,0 8px #7851ca;cursor:pointer;touch-action:none;user-select:none}.on button{transform:translateY(6px);background:#936aff;box-shadow:0 0 36px #9168ff99}
-.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:56px}.wave i{background:#9371ef;width:4px;border-radius:4px;opacity:.65}.on i{background:#dbc5ff;opacity:1;animation:pulse .38s infinite alternate}@keyframes pulse{to{transform:scaleY(2)}}#status{color:#ded0ff;font-size:14px;min-width:103px;text-align:center}
+small{color:#9693ab;font-size:13px}
+.demo{width:min(720px,100%);flex-direction:column;gap:21px;margin:36px 0 30px}
+.station{display:flex;align-items:center;justify-content:center;gap:26px;width:100%}
+.wave{display:flex;flex:1;align-items:center;height:96px;justify-content:space-between;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000)}
+.wave:last-child{transform:scaleX(-1)}
+.wave i{background:linear-gradient(#c8adff,#8364ec);width:4px;border-radius:4px;opacity:.6}
+button{color:#f5f0ff;background:linear-gradient(145deg,#494061,#252033);border:1px solid #82739f;box-shadow:inset 0 2px 3px #ffffff38,0 6px 0 #29233d,0 10px 0 #493675,0 15px 40px #734aff50;cursor:pointer;touch-action:none;user-select:none;border-radius:26px;font:bold 51px Arial;width:118px;height:108px;flex-shrink:0;transition:.12s}
+button:hover{border-color:#d6c6ff}
+.on button{transform:translateY(8px);background:#855dfc;box-shadow:0 2px #4e3982,0 0 50px #976bffaa}
+.on i{opacity:1;animation:pulse .38s infinite alternate}
+@keyframes pulse{to{transform:scaleY(1.7)}}
+#status{color:#beb5d4;font-size:15px;line-height:24px}.on #status{color:#c3a9ff}
+.os,.actions{justify-content:center}.actions{margin:0 0 16px}
+.hero p{max-width:570px;margin:auto}h1{font-size:clamp(54px,8.5vw,110px);margin:18px 0}
+h2{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.055em}
 section{margin:108px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}article{padding:32px;background:linear-gradient(130deg,#201e2d,#17171f);border-radius:24px;border:1px solid #ffffff0a}article svg{color:#af90ff;width:37px;height:37px}h3{margin:30px 0 12px;font-size:23px;letter-spacing:-.7px}#faq{max-width:850px;margin:100px auto}#faq h2{text-align:center;margin-bottom:30px}details{border-bottom:1px solid #ffffff17;padding:23px 0}summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:#b794ff;font-size:24px}details[open] summary:after{content:'−'}details p{margin:16px 35px 0 0}footer{border-top:1px solid #ffffff12;padding:30px 0 45px;color:#c1bed0}footer>a:last-child{color:#beabff}
-@media(max-width:980px){.hero p{max-width:390px}.links{gap:16px}.wave i:nth-child(2n){display:none}.demo{padding:28px}.station{gap:14px}.grid{gap:10px}article{padding:22px}.cta{padding:17px}}
-@media(max-width:790px){nav{margin-top:14px;padding:10px 12px}.brand{font-size:17px;gap:7px}.brand img{width:32px}.links{display:none}.github{padding:11px 14px}.hero{flex-direction:column;text-align:center;padding:0 0 45px}.art{position:relative;right:auto;width:min(100%,400px);margin:-4px 0 -12px}.actions,.os{justify-content:center}.actions{margin:24px 0 15px;flex-wrap:wrap}.cta{font-size:14px;padding:16px 14px;gap:6px}.hero p{margin:auto}.demo{flex-direction:column;text-align:center;padding:30px 16px}.station{flex-wrap:wrap;justify-content:center}.wave i{width:3px}.wave{gap:3px}h1{font-size:clamp(43px,12vw,70px);margin:14px 0}.grid{grid-template-columns:1fr}section,#faq{margin:65px auto}h3{margin-top:15px}footer{font-size:14px}.demo h2{font-size:26px}}
-@media(max-width:440px){.actions{flex-direction:column}.cta{width:100%}.actions a+ a{background:transparent;padding:5px;border:none}.station{gap:10px}.wave i:nth-child(3n){display:none}.station button{width:68px;height:60px}}
+
+@media(max-width:900px){.grid{gap:12px}article{padding:21px}.links{gap:16px}}
+@media(max-width:760px){nav{margin-top:14px;padding:10px 12px}.brand{font-size:17px;gap:7px}.brand img{width:32px}.links{display:none}.github{padding:11px 14px}.hero{padding:65px 0 0}.hero p{max-width:390px}.station{gap:15px}.wave i:nth-child(2n){display:none}.wave i{width:3px}button{width:95px;height:90px;font-size:40px}.grid{grid-template-columns:1fr}section,#faq{margin:65px auto}h1{font-size:clamp(36px,12vw,75px)}h3{margin-top:15px}footer{font-size:14px}.cta{padding:16px 21px}small{font-size:12px}}
+@media(max-width:440px){.wave i:nth-child(3n){display:none}.hero{padding-top:48px}#status{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body><main>
-<nav><a class="brand" href="#"><img src="logo.svg" alt="">Walkie-Talkie</a><div class="links"><a href="#demo">Демо</a><a href="#setup">Как настроить</a><a href="#faq">Вопросы</a></div><a class="github" href="https://github.com/waphood/Walkie-Talkie">GitHub ↗</a></nav>
-<div class="hero"><img class="art" src="radio.jpg" width="1254" style="height:auto" alt="Чёрная рация с фиолетовой кнопкой передачи">
-<div><div class="os"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M0 0h8v8H0zm9 0h8v8H9zM0 9h8v8H0zm9 0h8v8H9z"/></svg>Windows 10 и 11 · x64</div>
+<nav><a class="brand" href="#"><img src="logo.svg" alt="">Walkie-Talkie</a><div class="links"><a href="#demo">Проверить кнопку</a><a href="#setup">Как настроить</a><a href="#faq">Вопросы</a></div><a class="github" href="https://github.com/waphood/Walkie-Talkie">GitHub ↗</a></nav>
+<div class="hero"><div class="os"><svg width="17" height="17" viewBox="0 0 17 17"><path d="M0 0h8v8H0zm9 0h8v8H9zM0 9h8v8H0zm9 0h8v8H9z"/></svg>Windows 10 и 11 · x64</div>
 <h1>Walkie-<em>Talkie</em></h1>
-<p>Преврати микрофон в рацию. Зажми клавишу, чтобы говорить, и отпусти, чтобы тебя снова не было слышно.</p>
-<div class="actions"><a class="cta primary" href="https://github.com/waphood/Walkie-Talkie/raw/main/Walkie-Talkie-Setup.exe"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Скачать бесплатно</a><a class="cta" href="#demo">Попробовать ↓</a></div>
-<small>Версия 1.0 β　·　153 КБ　·　EXE без цифровой подписи</small></div></div>
-<div class="demo" id="demo"><div><h2>Проверь, как это работает</h2><p>Зажми V на клавиатуре или экране.<br>Демо не использует микрофон.</p></div><div class="station"><div class="wave"></div><button aria-label="Удерживать для передачи">V</button><span id="status" aria-live="polite">Тишина</span></div></div>
+<p>Зажми клавишу, чтобы говорить. Отпусти, и микрофон снова выключится. Работает в фоне, даже когда окно скрыто.</p>
+<div class="demo" id="demo"><div class="station"><div class="wave"></div><button aria-label="Удерживать для передачи">V</button><div class="wave"></div></div><span id="status" aria-live="polite">Зажми V или кнопку на экране</span></div>
+<div class="actions"><a class="cta primary" href="https://github.com/waphood/Walkie-Talkie/raw/main/Walkie-Talkie-Setup.exe"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Скачать бесплатно</a></div>
+<small>Версия 1.1 β　·　150 КБ　·　EXE без цифровой подписи</small></div>
 <section id="setup"><h2>Настрой под себя</h2><div class="grid">
 <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg><h3>Выбери микрофон</h3><p>Установи Walkie-Talkie и выбери тот же источник ввода, что и в игре или голосовом чате.</p></article>
 <article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/></svg><h3>Назначь кнопку</h3><p>Нажми на V в настройках. Удерживай удобную клавишу или одну из пяти кнопок мыши, включая боковые.</p></article>
-<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 7h6m5 0h9M2 17h10m5 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><h3>Подбери усиление</h3><p>Отрегулируй системный уровень входа и проверь звук в диктофоне. Затем сверни окно и заходи в игру.</p></article>
+<article><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 7h6m5 0h9M2 17h10m5 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><h3>Подбери усиление</h3><p>Отрегулируй системный уровень входа и проверь звук в диктофоне. Сверни окно в трей и заходи в игру.</p></article>
 </div></section>
 <section id="faq"><h2>Частые вопросы</h2>
+<details><summary>Как включить автозапуск?</summary><p>Включи «Автозапуск в трее» в окне Walkie-Talkie. При следующем входе в Windows приложение запустится в фоне с активной передачей по кнопке.</p></details>
+<details><summary>Куда пропало окно после закрытия?</summary><p>Крестик и сворачивание скрывают настройки. Нажми на значок Walkie-Talkie рядом с часами, чтобы открыть окно. Для полного выхода нажми правой кнопкой и выбери «Выйти».</p></details>
+<details><summary>Использует ли сайт микрофон?</summary><p>Нет. Кнопка V на странице показывает, как работает удержание. Для управления звуком установи приложение.</p></details>
 <details><summary>Нужно ли менять настройки в Discord?</summary><p>Выбери тот же микрофон и включи активацию по голосу. Walkie-Talkie управляет входом в Windows, поэтому вторую кнопку в чате назначать не нужно.</p></details>
 <details><summary>Что происходит, когда я отпускаю кнопку?</summary><p>Программа заглушает выбранный вход в Windows. Другие микрофоны остаются доступны. Эксклюзивный захват и приложения, которые сами меняют состояние микрофона, могут обойти отключение. Проверь звук перед звонком.</p></details>
-<details><summary>Как снова говорить без удержания?</summary><p>Нажми «Отключить рацию и открыть микрофон». Если просто закрыть окно с активной рацией, микрофон останется заглушённым.</p></details>
+<details><summary>Как снова говорить без удержания?</summary><p>Выключи «Говорить по кнопке». Микрофон откроется для обычного разговора.</p></details>
 <details><summary>Можно ли усилить звук выше 100%?</summary><p>Максимальный уровень определяет драйвер. Программа показывает доступную регулировку входа и не добавляет цифровое усиление сверх этого предела.</p></details>
 <details><summary>Как проверить установщик?</summary><p>У бета-версии пока нет цифровой подписи. На GitHub доступны исходный код и контрольная сумма SHA-256 в файле SHA256SUMS. Сборка ещё не проверена на физическом ПК с Windows.</p></details>
 </section>
 <footer><a href="#" class="brand"><img src="logo.svg" alt="">Walkie-Talkie</a><a href="https://github.com/waphood/Walkie-Talkie">Исходный код ↗</a></footer>
 </main>
 <script>
-const demo=document.querySelector('#demo'),key=demo.querySelector('button'),wave=demo.querySelector('.wave');
-for(let i=0;i<36;i++){const b=document.createElement('i');b.style.height=(5+Math.abs(Math.sin(i*.72)*Math.cos(i*.26))*33)+'px';b.style.animationDelay=-i*.16+'s';wave.append(b)}
-function show(on){demo.classList.toggle('on',on);demo.querySelector('#status').textContent=on?'В эфире':'Тишина'}
+const demo=document.querySelector('#demo'),key=demo.querySelector('button'),waves=demo.querySelectorAll('.wave');
+for(const wave of waves)for(let i=0;i<36;i++){const b=document.createElement('i');b.style.height=(5+Math.abs(Math.sin(i*.72)*Math.cos(i*.26))*49)+'px';b.style.animationDelay=-i*.16+'s';wave.append(b)}
+function show(on){demo.classList.toggle('on',on);demo.querySelector('#status').textContent=on?'В эфире · отпусти кнопку':'Зажми V или кнопку на экране'}
 key.onpointerdown=e=>{key.setPointerCapture(e.pointerId);show(true)};
 key.onlostpointercapture=key.onpointercancel=window.onblur=()=>show(false);
 key.oncontextmenu=e=>e.preventDefault();
