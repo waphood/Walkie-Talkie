@@ -18,12 +18,12 @@ bool live, bindingKey, blocked = true, armed = true, fault, dragging;
 bool bindClick;
 ULONGLONG deadline;
 S ini;
-const auto mint = RGB(113, 250, 195), gray = RGB(165, 176, 194),
+const auto mint = RGB(174, 151, 255), gray = RGB(165, 176, 194),
            white = RGB(244, 247, 252), dark = RGB(16, 19, 25),
            panel = RGB(32, 37, 48);
 void refresh() { InvalidateRect(win, nullptr, FALSE); }
 void save(const wchar_t *name, S value) {
-  WritePrivateProfileString(L"Efir", name, value.c_str(), ini.c_str());
+  WritePrivateProfileString(L"Walkie-Talkie", name, value.c_str(), ini.c_str());
 }
 void releaseMic() {
   if (audio) {
@@ -57,7 +57,7 @@ void selectMic(int i) {
 }
 void scan() {
   wchar_t saved[1024] = {};
-  GetPrivateProfileString(L"Efir", L"input", L"", saved, 1024, ini.c_str());
+  GetPrivateProfileString(L"Walkie-Talkie", L"input", L"", saved, 1024, ini.c_str());
   ids.clear();
   names.clear();
   int found = -1;
@@ -185,10 +185,10 @@ void paint() {
     DeleteObject(f);
   };
   box(0, 0, 460, 540, dark, 0);
-  label(L"Эфир", 28, 16, 30, white, 200, 700);
+  label(L"Walkie-Talkie", 28, 16, 29, white, 270, 700);
   label(L"PUSH  TO  TALK", 313, 29, 14, mint);
   auto accent = fault ? RGB(255, 144, 122) : live ? mint : gray;
-  box(26, 76, 408, 125, live ? RGB(21, 62, 54) : panel, 30);
+  box(26, 76, 408, 125, live ? RGB(58, 42, 94) : panel, 30);
   label(fault    ? L"Нет контроля"
         : !armed ? L"Открыт"
         : live   ? L"В эфире"
@@ -325,29 +325,29 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
   if (FAILED(SHGetFolderPath(nullptr, CSIDL_PROGRAMS | CSIDL_FLAG_CREATE,
                              nullptr, 0, dir)))
     return 1;
-  S target = S(dir) + L"\\Эфир.exe";
+  S target = S(dir) + L"\\Walkie-Talkie.exe";
   GetModuleFileName(nullptr, path, MAX_PATH);
   if (_wcsicmp(target.c_str(), path)) {
     if (MessageBox(nullptr,
-                   L"Установить Эфир в меню «Пуск» и запустить?\n\nПри запуске "
+                   L"Установить Walkie-Talkie в меню «Пуск» и запустить?\n\nПри запуске "
                    L"программа заглушит выбранный микрофон. Для передачи "
                    L"удерживайте V или назначенную кнопку.",
-                   L"Эфир   /   Установка",
+                   L"Walkie-Talkie   /   Установка",
                    MB_OKCANCEL | MB_ICONINFORMATION) != IDOK)
       return 0;
     if (!CopyFile(path, target.c_str(), FALSE) ||
         (INT_PTR)ShellExecute(nullptr, L"open", target.c_str(), nullptr,
                               nullptr, SW_SHOW) <= 32)
-      MessageBox(nullptr, L"Закройте Эфир и повторите установку.", L"Эфир",
+      MessageBox(nullptr, L"Закройте Walkie-Talkie и повторите установку.", L"Walkie-Talkie",
                  MB_ICONERROR);
     return 0;
   }
-  HANDLE lock = CreateMutex(nullptr, FALSE, L"Local\\EfirPTT");
+  HANDLE lock = CreateMutex(nullptr, FALSE, L"Local\\Walkie-TalkiePTT");
   if (!lock || GetLastError() == ERROR_ALREADY_EXISTS)
     return 0;
   SHGetFolderPath(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, dir);
-  ini = S(dir) + L"\\Efir.ini";
-  key = GetPrivateProfileInt(L"Efir", L"key", 'V', ini.c_str());
+  ini = S(dir) + L"\\Walkie-Talkie.ini";
+  key = GetPrivateProfileInt(L"Walkie-Talkie", L"key", 'V', ini.c_str());
   if (key < 1 || key > 254)
     key = 'V';
   CoInitialize(nullptr);
@@ -357,14 +357,14 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR, int) {
   WNDCLASS wc = {};
   wc.lpfnWndProc = proc;
   wc.hInstance = instance;
-  wc.lpszClassName = L"EfirPTT";
+  wc.lpszClassName = L"Walkie-TalkiePTT";
   wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
   RegisterClass(&wc);
   DWORD style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
   RECT rect{0, 0, 460, 540};
   AdjustWindowRect(&rect, style, FALSE);
   win =
-      CreateWindow(wc.lpszClassName, L"Эфир", style, CW_USEDEFAULT,
+      CreateWindow(wc.lpszClassName, L"Walkie-Talkie", style, CW_USEDEFAULT,
                    CW_USEDEFAULT, rect.right - rect.left,
                    rect.bottom - rect.top, nullptr, nullptr, instance, nullptr);
   if (!win)

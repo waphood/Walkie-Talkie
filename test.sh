@@ -22,7 +22,7 @@ bool down(int k){return k==key&&pressedNow;}
 void refresh(){}
 void save(const wchar_t*,wstring){}
 CPP
-sed -n '/^void tick()/,/^}/p' efir.cpp >> "$d/test.cpp"
+sed -n '/^void tick()/,/^}/p' WalkieTalkie.cpp >> "$d/test.cpp"
 cat >> "$d/test.cpp" <<'CPP'
 int main(){
 pressedNow=true; tick();assert(fake.mute);
