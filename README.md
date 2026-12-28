@@ -1,6 +1,6 @@
 # Walkie-Talkie · Push-to-talk для Windows 10/11 x64
 
-[Сайт](https://wt.web.of.by/) · [Скачать Walkie-Talkie-Setup.exe](https://github.com/waphood/Walkie-Talkie/raw/main/Walkie-Talkie-Setup.exe) · Версия 1.1 β, без цифровой подписи. Проверка на реальном ПК с Windows ещё требуется.
+[Сайт](https://web.of.by/wt/) · [Скачать Walkie-Talkie-Setup.exe](https://github.com/waphood/Walkie-Talkie/raw/main/Walkie-Talkie-Setup.exe) · Версия 1.1 β, без цифровой подписи. Проверка на реальном ПК с Windows ещё требуется.
 
 1. Запустите установщик и подтвердите установку в меню «Пуск». При первом запуске Walkie-Talkie заглушает системный микрофон по умолчанию.
 2. Выберите тот же вход, что и в голосовом чате. После подключения гарнитуры нажмите «Обновить список».
